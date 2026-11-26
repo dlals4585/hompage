@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RightPath Studio | Official Website</title>
+  <title>RightPath Studio | 라이트패스 스튜디오</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Cpath d='M16 19h22a4 4 0 0 1 4 4v24H20a4 4 0 0 0-4 4V19z' fill='none' stroke='%23f9fafb' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='47' cy='17' r='6' fill='%233b82f6'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111827'/%3E%3Cpath d='M16 19h22a4 4 0 0 1 4 4v24H20a4 4 0 0 0-4 4V19z' fill='none' stroke='%23f9fafb' stroke-width='4' stroke-linejoin='round'/%3E%3Ccircle cx='47' cy='17' r='6' fill='%233b82f6'/%3E%3C/svg%3E" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
       --bg-dark: #090d16;
       --bg-card: #111827;
       --accent: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.15);
+      --accent-glow: rgba(59, 130, 246, 0.14);
       --text-main: #f9fafb;
       --text-muted: #9ca3af;
       --border: #1f2937;
@@ -22,7 +24,7 @@
       font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       background-color: var(--bg-dark);
       color: var(--text-main);
-      line-height: 1.6;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -31,20 +33,21 @@
       position: sticky;
       top: 0;
       backdrop-filter: blur(12px);
-      background: rgba(9, 13, 22, 0.8);
+      background: rgba(9, 13, 22, 0.88);
       border-bottom: 1px solid var(--border);
       z-index: 100;
     }
     .nav-container {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 18px 24px;
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
     .logo {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: #fff;
@@ -52,29 +55,62 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      white-space: nowrap;
     }
     .logo-dot {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       background: var(--accent);
       border-radius: 50%;
-      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
     }
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
-      margin-left: 28px;
       transition: color 0.2s;
     }
     .nav-links a:hover { color: #fff; }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-card);
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
 
     /* Hero Section */
     .hero {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 100px 24px 80px;
+      padding: 92px 24px 72px;
       text-align: center;
       background: radial-gradient(circle at 50% 20%, var(--accent-glow), transparent 65%);
     }
@@ -83,98 +119,145 @@
       padding: 6px 14px;
       border-radius: 999px;
       background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      border: 1px solid rgba(59, 130, 246, 0.28);
       color: #60a5fa;
       font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-size: clamp(2.05rem, 5vw, 3.15rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.22;
       letter-spacing: -0.03em;
       margin-bottom: 20px;
-      background: linear-gradient(135deg, #ffffff 0%, #9ca3af 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      color: #fff;
     }
     .hero p {
-      max-width: 600px;
-      margin: 0 auto 36px;
+      max-width: 640px;
+      margin: 0 auto 34px;
       color: var(--text-muted);
-      font-size: 1.1rem;
+      font-size: 1.04rem;
     }
-    .hero-buttons {
+    .store-buttons {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
+      margin-bottom: 18px;
     }
-    .btn-primary {
-      background: var(--accent);
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f9fafb;
+      color: #090d16;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.93rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .store-btn:hover {
+      background: #e5e7eb;
+      transform: translateY(-1px);
+    }
+    .store-btn svg {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+    .hero-sub-links {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .hero-sub-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .hero-sub-links a:hover {
       color: #fff;
-      padding: 13px 26px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.2s;
+      border-color: #6b7280;
     }
-    .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
-    .btn-outline {
-      background: transparent;
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 13px 26px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.2s;
-    }
-    .btn-outline:hover { background: var(--bg-card); border-color: #374151; }
 
-    /* Features Grid */
+    /* Sections */
     .section {
       max-width: 1080px;
       margin: 0 auto;
-      padding: 60px 24px;
+      padding: 46px 24px 64px;
+    }
+    .section-header {
+      margin-bottom: 28px;
+    }
+    .section-header h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 24px;
     }
     .card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 32px;
-      transition: border-color 0.2s;
-    }
-    .card:hover { border-color: #374151; }
-    .card-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: rgba(59, 130, 246, 0.12);
+      padding: 28px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #60a5fa;
-      font-size: 1.3rem;
-      margin-bottom: 20px;
+      flex-direction: column;
     }
-    .card h3 { font-size: 1.2rem; margin-bottom: 10px; color: #fff; }
-    .card p { color: var(--text-muted); font-size: 0.95rem; }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #60a5fa;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+    .card-links {
+      margin-top: auto;
+      padding-top: 18px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .card-links a {
+      color: #60a5fa;
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .card-links a:hover {
+      text-decoration: underline;
+    }
 
-    /* Footer & Official Business Info (구글 심사 필수 영역) */
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      margin-top: 60px;
+      margin-top: 40px;
       background: #06090f;
-      padding: 56px 24px;
+      padding: 52px 24px;
     }
     .footer-container {
       max-width: 1080px;
@@ -192,7 +275,7 @@
     .info-grid {
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 6px 20px;
+      gap: 8px 20px;
       font-size: 0.88rem;
       color: var(--text-muted);
     }
@@ -228,6 +311,10 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -238,85 +325,205 @@
         <span class="logo-dot"></span>
         RightPath Studio
       </a>
-      <nav class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#company">About</a>
-        <a href="https://peridot-hotel-8fe.notion.site/4154cba5536980d1b67cc3c063099731" target="_blank" rel="noopener">Privacy</a>
-      </nav>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#product" data-i18n="navProduct">Product</a>
+          <a href="#company" data-i18n="navCompany">Studio</a>
+          <a href="https://peridot-hotel-8fe.notion.site/4154cba5536980d1b67cc3c063099731" target="_blank" rel="noopener" data-i18n="navPrivacy">Privacy</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language toggle">
+          <button type="button" class="lang-btn active" data-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <span class="badge">Mobile Application & Digital Product Studio</span>
-      <h1>Building the RightPath<br>for Everyday Digital Life</h1>
-      <p>
-        RightPath Studio는 사용자에게 꼭 필요한 가치를 가장 직관적이고 안정적인 모바일 경험으로 구현하는 애플리케이션 개발 스튜디오입니다.
+      <span class="badge" data-i18n="badge">RightPath Studio · Official</span>
+      <h1 data-i18n="heroTitle">성경 콘텐츠와 AI 언어 학습을<br>하나로 묶은 BibleLab</h1>
+      <p data-i18n="heroDesc">
+        라이트패스 스튜디오는 성경 읽기와 AI 언어 학습을 결합한 바이블랩(BibleLab)을 중심으로 개발과 서비스를 제공하고 있습니다.
       </p>
-      <div class="hero-buttons">
-        <a href="mailto:[공식이메일주소]" class="btn-primary">Contact Us</a>
-        <a href="[노션_개인정보처리방침_URL]" target="_blank" rel="noopener" class="btn-outline">Privacy Policy</a>
+
+      <div class="store-buttons">
+        <a href="https://apps.apple.com/app/id6833522935" target="_blank" rel="noopener" class="store-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.32c.67-.81 1.12-1.94 1-3.07-.96.04-2.13.64-2.82 1.45-.61.7-.14 1.85-1.02 2.96 1.07.08 2.17-.53 2.84-1.34z"/>
+          </svg>
+          <span>App Store</span>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.rightpathstudio.bibling" target="_blank" rel="noopener" class="store-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.61 1.814L13.793 12 3.61 22.186a1.99 1.99 0 0 1-.485-1.31V3.124c0-.51.186-.974.485-1.31zm11.244 11.247l2.633 2.633-11.29 6.453 8.657-9.086zm3.828-2.188l2.533 1.448c.723.413.723 1.455 0 1.868l-2.533 1.448-2.852-2.382 2.852-2.382zM6.197 1.853l11.29 6.453-2.633 2.633-8.657-9.086z"/>
+          </svg>
+          <span>Google Play</span>
+        </a>
+      </div>
+
+      <div class="hero-sub-links">
+        <a href="mailto:[공식이메일주소]" data-i18n="ctaContact">문의하기</a>
+        <a href="https://peridot-hotel-8fe.notion.site/4154cba5536980d1b67cc3c063099731" target="_blank" rel="noopener" data-i18n="ctaPrivacy">개인정보처리방침</a>
       </div>
     </section>
 
-    <!-- <section id="services" class="section">
+    <section id="product" class="section">
+      <div class="section-header">
+        <h2 data-i18n="secTitle">BibleLab &amp; Studio</h2>
+        <p data-i18n="secDesc">실제 구동 중인 바이블랩의 핵심 구성과 스튜디오의 확장 방향입니다.</p>
+      </div>
       <div class="grid">
         <div class="card">
-          <div class="card-icon">✦</div>
-          <h3>Mobile App Development</h3>
-          <p>iOS 및 Android 플랫폼에 최적화된 네이티브·크로스플랫폼 애플리케이션을 설계하고 개발합니다.</p>
+          <span class="card-tag" data-i18n="c1Tag">LIVE PRODUCT</span>
+          <h3 data-i18n="c1Title">BibleLab (바이블랩)</h3>
+          <p data-i18n="c1Desc">한·영 성경 통독, 통독 캘린더, 찬양 쉐도잉, 소그룹 나눔에 구문·어휘 학습과 원어민 발음 기능을 더한 글로벌 언어학습 앱입니다.</p>
+          <div class="card-links">
+            <a href="https://apps.apple.com/app/id6833522935" target="_blank" rel="noopener">App Store →</a>
+            <a href="https://play.google.com/store/apps/details?id=com.rightpathstudio.bibling" target="_blank" rel="noopener">Google Play →</a>
+          </div>
         </div>
         <div class="card">
-          <div class="card-icon">◈</div>
-          <h3>User-Centric Design</h3>
-          <p>불필요한 복잡함을 덜어내고, 누구나 직관적으로 사용할 수 있는 깔끔한 UI/UX를 구축합니다.</p>
+          <span class="card-tag" data-i18n="c2Tag">CORE FOCUS</span>
+          <h3 data-i18n="c2Title">성경 기반 실전 언어 학습</h3>
+          <p data-i18n="c2Desc">본문과 가사를 읽고 듣는 데서 그치지 않고, 구절별 해석과 표현·어휘 학습을 연결해 매일 쓰는 언어로 이어가도록 만듭니다.</p>
         </div>
         <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3>Reliable Architecture</h3>
-          <p>글로벌 스토어 표준과 개인정보 보호 가이드라인을 준수하며 빠르고 안전한 서비스 환경을 제공합니다.</p>
+          <span class="card-tag" data-i18n="c3Tag">STUDIO EXPANSION</span>
+          <h3 data-i18n="c3Title">RightPath Studio 라인업</h3>
+          <p data-i18n="c3Desc">바이블랩을 주력으로, 다양한 서비스와 사업 영역으로 스튜디오의 제품군을 넓혀갑니다.</p>
         </div>
       </div>
-    </section> -->
+    </section>
   </main>
 
   <footer id="company">
     <div class="footer-container">
       <div class="company-info">
-        <h4>RightPath Studio</h4>
+        <h4 data-i18n="footerTitle">RightPath Studio (라이트패스 스튜디오)</h4>
         <div class="info-grid">
-          <span class="label">Legal Name (영문)</span>
-          <span>RightPath Studio</span>
+          <span class="label" data-i18n="lblBizName">상호명</span>
+          <span data-i18n="bizNameVal">라이트패스 스튜디오 (RightPath Studio)</span>
 
-          <span class="label">상호명 (국문)</span>
-          <span>라이트패스 스튜디오</span>
-
-          <span class="label">대표자 (CEO)</span>
+          <span class="label" data-i18n="lblCeo">대표자</span>
           <span>Noah Lee</span>
 
-          <span class="label">사업자등록번호</span>
+          <span class="label" data-i18n="lblBizNo">사업자등록번호</span>
           <span>586-07-03908</span>
 
-          <!-- <span class="label">Address (사업장 주소)</span>
-          <span>[D-U-N-S 및 사업자등록증상의 주소]</span>
-
-          <span class="label">Contact</span>
-          <span><a href="mailto:[공식이메일주소]">[공식이메일주소]</a> | [+82-10-0000-0000]</span> -->
+          <span class="label" data-i18n="lblContact">문의</span>
+          <span><a href="mailto:[공식이메일주소]">E-mail</a></span>
         </div>
       </div>
 
       <div class="footer-links">
-        <a href="https://peridot-hotel-8fe.notion.site/4154cba5536980d1b67cc3c063099731" target="_blank" rel="noopener" class="policy-btn">
-          개인정보처리방침 (Privacy Policy) →
+        <a href="https://peridot-hotel-8fe.notion.site/4154cba5536980d1b67cc3c063099731" target="_blank" rel="noopener" class="policy-btn" data-i18n="privacyBtn">
+          개인정보처리방침 →
         </a>
       </div>
     </div>
 
     <div class="copyright">
       <span>&copy; 2026 RightPath Studio. All rights reserved.</span>
-      <span>Official Developer Website</span>
+      <span>BibleLab · RightPath Studio</span>
     </div>
   </footer>
+
+  <script>
+    const translations = {
+      ko: {
+        title: 'RightPath Studio | 라이트패스 스튜디오',
+        navProduct: 'Product',
+        navCompany: 'Studio',
+        navPrivacy: 'Privacy',
+        badge: 'RightPath Studio · Official',
+        heroTitle: '성경 콘텐츠와 AI 언어 학습을<br>하나로 묶은 BibleLab',
+        heroDesc: '라이트패스 스튜디오는 성경 읽기와 AI 언어 학습을 결합한 바이블랩(BibleLab)을 중심으로 개발과 서비스를 제공하고 있습니다.',
+        ctaContact: '문의하기',
+        ctaPrivacy: '개인정보처리방침',
+        secTitle: 'BibleLab & Studio',
+        secDesc: '실제 구동 중인 바이블랩의 핵심 구성과 스튜디오의 확장 방향입니다.',
+        c1Tag: 'LIVE PRODUCT',
+        c1Title: 'BibleLab (바이블랩)',
+        c1Desc: '한·영 성경 통독, 통독 캘린더, 찬양 쉐도잉, 소그룹 나눔에 구문·어휘 학습과 원어민 발음 기능을 더한 글로벌 언어학습 앱입니다.',
+        c2Tag: 'CORE FOCUS',
+        c2Title: '성경 기반 실전 언어 학습',
+        c2Desc: '본문과 가사를 읽고 듣는 데서 그치지 않고, 구절별 해석과 표현·어휘 학습을 연결해 매일 쓰는 언어로 이어가도록 만듭니다.',
+        c3Tag: 'STUDIO EXPANSION',
+        c3Title: 'RightPath Studio 라인업',
+        c3Desc: '바이블랩을 주력으로, 다양한 서비스와 사업 영역으로 스튜디오의 제품군을 넓혀갑니다.',
+        footerTitle: 'RightPath Studio (라이트패스 스튜디오)',
+        lblBizName: '상호명',
+        bizNameVal: '라이트패스 스튜디오 (RightPath Studio)',
+        lblCeo: '대표자',
+        lblBizNo: '사업자등록번호',
+        lblContact: '문의',
+        privacyBtn: '개인정보처리방침 →',
+      },
+      en: {
+        title: 'RightPath Studio | Official Website',
+        navProduct: 'Product',
+        navCompany: 'Studio',
+        navPrivacy: 'Privacy',
+        badge: 'RightPath Studio · Official',
+        heroTitle: 'BibleLab: Scripture Meets<br>AI Language Learning',
+        heroDesc: 'RightPath Studio is an umbrella studio built to run multiple products and ventures, currently focused on developing and operating BibleLab—a global language learning platform rooted in scripture.',
+        ctaContact: 'Contact Us',
+        ctaPrivacy: 'Privacy Policy',
+        secTitle: 'BibleLab & Studio',
+        secDesc: 'What we are building and running now, alongside where the studio is heading.',
+        c1Tag: 'LIVE PRODUCT',
+        c1Title: 'BibleLab',
+        c1Desc: 'A bilingual Bible reading, reading plan, worship shadowing, and small-group app paired with grammar/vocabulary study and native audio.',
+        c2Tag: 'CORE FOCUS',
+        c2Title: 'Scripture-Driven Language Practice',
+        c2Desc: 'Goes beyond reading and listening by pairing passages and lyrics with sentence breakdowns, key expressions, and active practice.',
+        c3Tag: 'STUDIO EXPANSION',
+        c3Title: 'RightPath Studio Lineup',
+        c3Desc: 'Focused on scaling BibleLab today while laying the groundwork for additional products and business areas under RightPath Studio.',
+        footerTitle: 'RightPath Studio',
+        lblBizName: 'Business Name',
+        bizNameVal: 'RightPath Studio',
+        lblCeo: 'Founder / CEO',
+        lblBizNo: 'Business Reg. No.',
+        lblContact: 'Contact',
+        privacyBtn: 'Privacy Policy →',
+      },
+    };
+
+    const buttons = document.querySelectorAll('.lang-btn');
+    const i18nNodes = document.querySelectorAll('[data-i18n]');
+
+    function applyLang(lang) {
+      const dict = translations[lang] || translations.ko;
+      document.documentElement.lang = lang;
+      document.title = dict.title;
+
+      i18nNodes.forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (!dict[key]) return;
+        if (key === 'heroTitle') {
+          el.innerHTML = dict[key];
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+
+      buttons.forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+      });
+    }
+
+    // 브라우저 언어가 한국어가 아니면 영문으로 시작
+    const initialLang = navigator.language && navigator.language.toLowerCase().startsWith('ko') ? 'ko' : 'en';
+    applyLang(initialLang);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyLang(btn.getAttribute('data-lang'));
+      });
+    });
+  </script>
 
 </body>
 </html>
